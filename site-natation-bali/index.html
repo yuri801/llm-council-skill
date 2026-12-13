@@ -1,339 +1,364 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Natation et stretching à domicile à Bali — Réservez en ligne</title>
-  <meta name="description" content="Cours de natation et séances de stretching à domicile à Bali, pour enfants et adultes, avec une ancienne joueuse de l'équipe nationale indonésienne de water-polo.">
+  <title>Private Swimming &amp; Stretching at Home in Bali</title>
+  <meta name="description" content="Private swimming lessons and stretching sessions at your villa or hotel in Bali, with a former member of the Indonesian national water polo team.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Numéro WhatsApp : remplacez 6281234567890 dans script.js -->
+  <!-- ========== Language & currency gate ========== -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden>
+    <div class="gate-inner">
+      <p class="eyebrow" data-i18n="gate_eyebrow"></p>
+      <h2 class="gate-title" id="gate-title" data-i18n="gate_title"></h2>
+      <p class="gate-lead" data-i18n="gate_lead"></p>
+      <div class="gate-fields">
+        <label class="gate-field">
+          <span data-i18n="gate_lang"></span>
+          <select id="gate-lang"></select>
+        </label>
+        <label class="gate-field">
+          <span data-i18n="gate_cur"></span>
+          <select id="gate-cur"></select>
+        </label>
+      </div>
+      <button class="btn btn-gold" id="gate-enter" type="button" data-i18n="gate_enter"></button>
+    </div>
+  </div>
 
-  <header class="site-header">
-    <a href="#top" class="brand">Votre Nom<span>.</span></a>
-    <nav class="nav">
-      <a href="#natation">Natation</a>
-      <a href="#stretching">Stretching</a>
-      <a href="#coach">La coach</a>
-      <a href="#tarifs">Tarifs</a>
-      <a href="#reserver">Réserver</a>
+  <!-- ========== Header ========== -->
+  <header class="site-header" id="top">
+    <a href="#top" class="brand">Votre Nom</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#swim" data-i18n="nav_swim"></a>
+      <a href="#stretch" data-i18n="nav_stretch"></a>
+      <a href="#coach" data-i18n="nav_coach"></a>
+      <a href="#prices" data-i18n="nav_prices"></a>
     </nav>
-    <a class="btn btn-small" href="#reserver">Réserver</a>
+    <div class="header-actions">
+      <button class="prefs-btn" id="prefs-btn" type="button" aria-label="Language and currency"><span id="prefs-label"></span></button>
+      <a class="btn btn-gold btn-sm" href="#book" data-i18n="nav_book"></a>
+    </div>
   </header>
 
-  <main id="top">
+  <main>
 
-    <!-- HERO -->
+    <!-- ========== Hero ========== -->
     <section class="hero">
-      <div class="hero-text">
-        <p class="eyebrow">Bali · Cours à domicile</p>
-        <h1>Apprenez à nager, <em>progressez dans l'eau.</em></h1>
-        <p class="lead">Natation pour enfants et adultes, de l'aisance aquatique au perfectionnement, et séances de stretching pour sportifs ou pour bouger mieux. La coach se déplace chez vous, dans votre villa ou votre hôtel, tous les jours de la semaine.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#reserver">Réserver une séance</a>
-          <a class="btn btn-ghost" href="#tarifs">Voir les tarifs</a>
+      <div class="hero-inner">
+        <p class="eyebrow reveal" data-i18n="hero_eyebrow"></p>
+        <h1 class="reveal">
+          <span data-i18n="hero_title_a"></span><br>
+          <em data-i18n="hero_title_b"></em>
+        </h1>
+        <p class="lead reveal" data-i18n="hero_lead"></p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-gold" href="#book" data-i18n="cta_book"></a>
+          <a class="btn btn-line" href="#prices" data-i18n="cta_prices"></a>
         </div>
-        <ul class="trust">
-          <li><strong>À domicile</strong> dans votre villa ou hôtel</li>
-          <li><strong>7 jours sur 7</strong> selon vos disponibilités</li>
-          <li><strong>Sur mesure</strong> pour tous les niveaux</li>
+        <ul class="trust reveal">
+          <li><strong data-i18n="trust1_t"></strong><span data-i18n="trust1_d"></span></li>
+          <li><strong data-i18n="trust2_t"></strong><span data-i18n="trust2_d"></span></li>
+          <li><strong data-i18n="trust3_t"></strong><span data-i18n="trust3_d"></span></li>
         </ul>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <svg viewBox="0 0 400 480" class="hero-art">
-          <defs>
-            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#7FD6D0"/>
-              <stop offset="1" stop-color="#0E7C86"/>
-            </linearGradient>
-          </defs>
-          <circle cx="200" cy="200" r="170" fill="#F6E7CF"/>
-          <path d="M30 260 Q 90 225 150 260 T 270 260 T 390 260 V 480 H 30 Z" fill="url(#sea)"/>
-          <path d="M30 320 Q 90 285 150 320 T 270 320 T 390 320 V 480 H 30 Z" fill="#0B5F69" opacity=".85"/>
-          <circle cx="120" cy="150" r="26" fill="#E9785A"/>
-          <rect x="250" y="60" width="130" height="46" rx="23" fill="#FFFFFF"/>
-          <text x="315" y="89" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0B5F69">Prêt à plonger ?</text>
-        </svg>
-      </div>
     </section>
 
-    <!-- NATATION -->
-    <section id="natation" class="section">
-      <div class="section-head">
-        <p class="eyebrow">Cours de natation</p>
-        <h2>Pour les enfants, les adultes, et tous les niveaux</h2>
-        <p>Chaque cours est adapté à l'âge, à l'aisance dans l'eau et à l'objectif : savoir nager, nager mieux ou nager plus longtemps.</p>
+    <!-- ========== Swimming ========== -->
+    <section id="swim" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="swim_eyebrow"></p>
+        <h2 data-i18n="swim_title"></h2>
+        <p class="muted" data-i18n="swim_lead"></p>
       </div>
 
-      <div class="cards">
-        <article class="card">
-          <div class="card-art art-kids" aria-hidden="true"></div>
-          <h3>Natation enfants</h3>
-          <p>Apprentissage progressif et ludique : confiance dans l'eau, flottaison, respiration, puis nages de base.</p>
+      <div class="services">
+        <article class="service reveal">
+          <div class="media m-kids" role="img" aria-label="Children learning to swim"></div>
+          <span class="num">01</span>
+          <h3 data-i18n="swim1_t"></h3>
+          <p data-i18n="swim1_d"></p>
           <ul>
-            <li>Dès 4 ans</li>
-            <li>Cours particulier ou en duo, à domicile</li>
-            <li>Progression suivie et point avec les parents</li>
+            <li data-i18n="swim1_l1"></li>
+            <li data-i18n="swim1_l2"></li>
+            <li data-i18n="swim1_l3"></li>
           </ul>
         </article>
 
-        <article class="card">
-          <div class="card-art art-adult" aria-hidden="true"></div>
-          <h3>Natation adultes</h3>
-          <p>Vous ne savez pas nager, vous avez peur de l'eau, ou vous voulez reprendre ? On commence doucement, à votre rythme.</p>
+        <article class="service reveal">
+          <div class="media m-adult" role="img" aria-label="Adult swimming lesson"></div>
+          <span class="num">02</span>
+          <h3 data-i18n="swim2_t"></h3>
+          <p data-i18n="swim2_d"></p>
           <ul>
-            <li>Débutants et adultes qui reprennent</li>
-            <li>Gestion de la peur de l'eau</li>
-            <li>Apprentissage des nages de base</li>
+            <li data-i18n="swim2_l1"></li>
+            <li data-i18n="swim2_l2"></li>
+            <li data-i18n="swim2_l3"></li>
           </ul>
         </article>
 
-        <article class="card">
-          <div class="card-art art-perf" aria-hidden="true"></div>
-          <h3>Perfectionnement &amp; technique</h3>
-          <p>Vous nagez déjà ? On travaille la technique, l'endurance et la vitesse, avec une analyse précise de vos mouvements.</p>
+        <article class="service reveal">
+          <div class="media m-perf" role="img" aria-label="Swimmer training technique"></div>
+          <span class="num">03</span>
+          <h3 data-i18n="swim3_t"></h3>
+          <p data-i18n="swim3_d"></p>
           <ul>
-            <li>Correction technique personnalisée</li>
-            <li>Travail d'endurance et de vitesse</li>
-            <li>Préparation à un objectif précis</li>
+            <li data-i18n="swim3_l1"></li>
+            <li data-i18n="swim3_l2"></li>
+            <li data-i18n="swim3_l3"></li>
           </ul>
         </article>
       </div>
     </section>
 
-    <!-- STRETCHING -->
-    <section id="stretching" class="section section-tint">
-      <div class="section-head">
-        <p class="eyebrow">Stretching</p>
-        <h2>Souplesse, récupération et prévention</h2>
-        <p>Des séances à domicile pour sportifs de tous niveaux, et pour toute personne qui veut retrouver de la mobilité sans forcer.</p>
+    <!-- ========== Stretching ========== -->
+    <section id="stretch" class="section section-alt">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="stretch_eyebrow"></p>
+        <h2 data-i18n="stretch_title"></h2>
+        <p class="muted" data-i18n="stretch_lead"></p>
       </div>
 
-      <div class="cards">
-        <article class="card">
-          <div class="card-art art-sport" aria-hidden="true"></div>
-          <h3>Stretching sportif</h3>
-          <p>Étirements ciblés pour améliorer la mobilité, accélérer la récupération et limiter les blessures.</p>
+      <div class="services two">
+        <article class="service reveal">
+          <div class="media m-sport" role="img" aria-label="Athlete stretching"></div>
+          <span class="num">04</span>
+          <h3 data-i18n="st1_t"></h3>
+          <p data-i18n="st1_d"></p>
           <ul>
-            <li>Pour sportifs amateurs et confirmés</li>
-            <li>Travail sur les zones sollicitées</li>
-            <li>Conseils de récupération</li>
+            <li data-i18n="st1_l1"></li>
+            <li data-i18n="st1_l2"></li>
+            <li data-i18n="st1_l3"></li>
           </ul>
         </article>
 
-        <article class="card">
-          <div class="card-art art-well" aria-hidden="true"></div>
-          <h3>Stretching bien-être</h3>
-          <p>Une séance douce pour relâcher les tensions, gagner en souplesse et mieux se sentir dans son corps.</p>
+        <article class="service reveal">
+          <div class="media m-well" role="img" aria-label="Wellbeing stretching at sunrise"></div>
+          <span class="num">05</span>
+          <h3 data-i18n="st2_t"></h3>
+          <p data-i18n="st2_d"></p>
           <ul>
-            <li>Sans prérequis, pour tous</li>
-            <li>Rythme doux et accessible</li>
-            <li>Idéal en complément de la natation</li>
+            <li data-i18n="st2_l1"></li>
+            <li data-i18n="st2_l2"></li>
+            <li data-i18n="st2_l3"></li>
           </ul>
         </article>
       </div>
     </section>
 
-    <!-- COACH -->
-    <section id="coach" class="section">
-      <div class="coach">
-        <div class="coach-photo" aria-hidden="true">
-          <span>Photo à venir</span>
-        </div>
-        <div class="coach-text">
-          <p class="eyebrow">La coach</p>
-          <h2>Un parcours de haut niveau, directement chez vous</h2>
-          <p>Ancienne joueuse de l'équipe nationale indonésienne de water-polo, la coach connaît l'eau comme peu de gens. Elle transmet cette expérience à chaque élève, des premiers mouvements jusqu'au perfectionnement.</p>
-          <p>Elle se déplace à domicile, dans votre villa ou votre hôtel, pour que l'apprentissage se fasse dans un cadre qui vous est familier.</p>
+    <!-- ========== Coach ========== -->
+    <section id="coach" class="section coach">
+      <div class="coach-grid">
+        <div class="coach-photo reveal" role="img" aria-label="Your coach"><span data-i18n="coach_photo"></span></div>
+        <div class="coach-text reveal">
+          <p class="eyebrow" data-i18n="coach_eyebrow"></p>
+          <h2 data-i18n="coach_title"></h2>
+          <p data-i18n="coach_p1"></p>
+          <p class="muted" data-i18n="coach_p2"></p>
           <ul class="credentials">
-            <li><strong>Ancienne joueuse</strong> de l'équipe nationale indonésienne de water-polo</li>
-            <li><strong>Diplômée</strong> — <em>intitulé du diplôme à préciser</em></li>
-            <li><strong>Spécialiste</strong> de l'enseignement de la natation et du stretching</li>
+            <li data-i18n-html="coach_c1"></li>
+            <li data-i18n-html="coach_c2"></li>
+            <li data-i18n-html="coach_c3"></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- TARIFS -->
-    <section id="tarifs" class="section section-tint">
-      <div class="section-head">
-        <p class="eyebrow">Tarifs</p>
-        <h2>Des formules simples, à domicile</h2>
-        <p>Tarifs en roupies indonésiennes (IDR), avec une équivalence en euros indicative. Le tarif comprend le déplacement à domicile (zones à confirmer).</p>
+    <!-- ========== Prices ========== -->
+    <section id="prices" class="section dark">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="prices_eyebrow"></p>
+        <h2 data-i18n="prices_title"></h2>
+        <p data-i18n="prices_lead"></p>
       </div>
 
-      <div class="pricing">
-        <article class="price-card">
-          <h3>Séance à domicile</h3>
-          <p class="price-desc">Une séance particulière chez vous, pour apprendre ou progresser.</p>
-          <p class="price"><span class="amount">280 000</span><span class="unit">IDR / séance de 60 min</span></p>
-          <p class="equiv">≈ 15 €</p>
-          <ul class="features">
-            <li>Natation ou stretching, à votre domicile</li>
-            <li>Déplacement de la coach inclus</li>
-            <li>Plan de séance adapté à votre objectif</li>
+      <div class="prices">
+        <article class="price reveal">
+          <h3 data-i18n="p1_name"></h3>
+          <p class="muted" data-i18n="p1_desc"></p>
+          <div class="amount" data-idr="280000"></div>
+          <p class="unit" data-i18n="p1_unit"></p>
+          <ul>
+            <li data-i18n="p1_f1"></li>
+            <li data-i18n="p1_f2"></li>
+            <li data-i18n="p1_f3"></li>
           </ul>
-          <a class="btn btn-outline btn-block" href="#reserver" data-pick="Séance à domicile">Réserver</a>
+          <a class="btn btn-line btn-block" href="#book" data-pick="single" data-i18n="prices_book"></a>
         </article>
 
-        <article class="price-card featured">
-          <span class="badge">Le plus avantageux</span>
-          <h3>Pack 5 séances</h3>
-          <p class="price-desc">Cinq séances à domicile sur quelques semaines, pour une vraie progression.</p>
-          <p class="price"><span class="amount">1 250 000</span><span class="unit">IDR / pack (250 000 la séance)</span></p>
-          <p class="equiv">≈ 69 €</p>
-          <ul class="features">
-            <li>5 séances à domicile, natation ou stretching</li>
-            <li>Bilan de progression à la fin du pack</li>
-            <li>Valable 3 mois</li>
+        <article class="price featured reveal">
+          <span class="badge" data-i18n="p2_badge"></span>
+          <h3 data-i18n="p2_name"></h3>
+          <p class="muted" data-i18n="p2_desc"></p>
+          <div class="amount" data-idr="1250000"></div>
+          <p class="unit" data-i18n="p2_unit" data-each-idr="250000"></p>
+          <ul>
+            <li data-i18n="p2_f1"></li>
+            <li data-i18n="p2_f2"></li>
+            <li data-i18n="p2_f3"></li>
           </ul>
-          <a class="btn btn-primary btn-block" href="#reserver" data-pick="Pack 5 séances">Réserver</a>
+          <a class="btn btn-night btn-block" href="#book" data-pick="pack" data-i18n="prices_book"></a>
         </article>
 
-        <article class="price-card">
-          <h3>Duo à domicile</h3>
-          <p class="price-desc">Une séance pour deux personnes : couple, amis, ou parent et enfant.</p>
-          <p class="price"><span class="amount">400 000</span><span class="unit">IDR / séance (2 personnes)</span></p>
-          <p class="equiv">≈ 22 € à deux, soit 200 000 IDR par personne</p>
-          <ul class="features">
-            <li>Deux personnes, même créneau</li>
-            <li>Natation ou stretching</li>
-            <li>Déplacement de la coach inclus</li>
+        <article class="price reveal">
+          <h3 data-i18n="p3_name"></h3>
+          <p class="muted" data-i18n="p3_desc"></p>
+          <div class="amount" data-idr="400000"></div>
+          <p class="unit" data-i18n="p3_unit" data-each-idr="200000"></p>
+          <ul>
+            <li data-i18n="p3_f1"></li>
+            <li data-i18n="p3_f2"></li>
+            <li data-i18n="p3_f3"></li>
           </ul>
-          <a class="btn btn-outline btn-block" href="#reserver" data-pick="Duo à domicile">Réserver</a>
+          <a class="btn btn-line btn-block" href="#book" data-pick="duo" data-i18n="prices_book"></a>
         </article>
       </div>
 
-      <p class="pricing-note">Pour la natation, un accès à une piscine (villa ou hôtel) est nécessaire. Le stretching se fait dans un espace calme.</p>
+      <p class="fine" data-i18n="pool_note"></p>
+      <p class="fine" data-i18n="rates_note"></p>
     </section>
 
-    <!-- RÉSERVATION -->
-    <section id="reserver" class="section">
-      <div class="section-head">
-        <p class="eyebrow">Réservation</p>
-        <h2>Réservez votre séance</h2>
-        <p>Indiquez-nous ce que vous recherchez. Votre demande s'ouvre directement sur WhatsApp, et la coach convient avec vous des jours et des horaires qui vous conviennent.</p>
+    <!-- ========== How it works ========== -->
+    <section id="how" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="how_eyebrow"></p>
+        <h2 data-i18n="how_title"></h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal">
+          <span class="step-num">i</span>
+          <h3 data-i18n="how1_t"></h3>
+          <p class="muted" data-i18n="how1_d"></p>
+        </li>
+        <li class="reveal">
+          <span class="step-num">ii</span>
+          <h3 data-i18n="how2_t"></h3>
+          <p class="muted" data-i18n="how2_d"></p>
+        </li>
+        <li class="reveal">
+          <span class="step-num">iii</span>
+          <h3 data-i18n="how3_t"></h3>
+          <p class="muted" data-i18n="how3_d"></p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ========== Booking ========== -->
+    <section id="book" class="section section-alt">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="book_eyebrow"></p>
+        <h2 data-i18n="book_title"></h2>
+        <p class="muted" data-i18n="book_lead"></p>
       </div>
 
-      <form class="booking" id="booking-form">
+      <form class="booking reveal" id="booking-form" novalidate>
         <div class="field">
-          <label for="name">Prénom et nom</label>
+          <label for="name" data-i18n="f_name"></label>
           <input id="name" name="name" type="text" autocomplete="name" required>
         </div>
 
         <div class="field">
-          <label for="formula">Formule</label>
+          <label for="formula" data-i18n="f_formula"></label>
           <select id="formula" name="formula" required>
-            <option value="">Choisir…</option>
-            <option>Séance à domicile</option>
-            <option>Pack 5 séances</option>
-            <option>Duo à domicile</option>
-            <option>Je ne sais pas encore</option>
+            <option value="" data-i18n="choose"></option>
+            <option value="single" data-i18n="o_single"></option>
+            <option value="pack" data-i18n="o_pack"></option>
+            <option value="duo" data-i18n="o_duo"></option>
+            <option value="unsure" data-i18n="o_unsure"></option>
           </select>
         </div>
 
         <div class="field">
-          <label for="type">Type de cours</label>
+          <label for="type" data-i18n="f_type"></label>
           <select id="type" name="type" required>
-            <option value="">Choisir…</option>
-            <option>Natation enfant</option>
-            <option>Natation adulte (débutant)</option>
-            <option>Natation perfectionnement</option>
-            <option>Stretching sportif</option>
-            <option>Stretching bien-être</option>
+            <option value="" data-i18n="choose"></option>
+            <option value="kids" data-i18n="t_kids"></option>
+            <option value="adult" data-i18n="t_adult"></option>
+            <option value="perf" data-i18n="t_perf"></option>
+            <option value="sport" data-i18n="t_sport"></option>
+            <option value="well" data-i18n="t_well"></option>
           </select>
         </div>
 
         <div class="field">
-          <label for="level">Niveau en natation</label>
+          <label for="level" data-i18n="f_level"></label>
           <select id="level" name="level">
-            <option value="">Non concerné / je ne sais pas</option>
-            <option>Je ne sais pas nager</option>
-            <option>Je nage quelques mètres</option>
-            <option>Je nage bien (crawl, dos)</option>
-            <option>Je nage très bien (perfectionnement)</option>
+            <option value="none" data-i18n="l_none"></option>
+            <option value="l0" data-i18n="l_0"></option>
+            <option value="l1" data-i18n="l_1"></option>
+            <option value="l2" data-i18n="l_2"></option>
+            <option value="l3" data-i18n="l_3"></option>
           </select>
         </div>
 
         <div class="field">
-          <label for="date">Date de début souhaitée <span class="optional">(facultatif)</span></label>
+          <label for="date"><span data-i18n="f_date"></span> <span class="optional" data-i18n="f_date_opt"></span></label>
           <input id="date" name="date" type="date">
         </div>
 
         <div class="field">
-          <label for="place">Adresse ou zone à Bali</label>
-          <input id="place" name="place" type="text" placeholder="Villa ou hôtel, quartier…" required>
+          <label for="place" data-i18n="f_place"></label>
+          <input id="place" name="place" type="text" data-i18n-ph="f_place_ph" required>
         </div>
 
         <div class="field full">
-          <label for="notes">Précisions (âge de l'enfant, objectif, question…)</label>
-          <textarea id="notes" name="notes" rows="4"></textarea>
+          <label for="notes" data-i18n="f_notes"></label>
+          <textarea id="notes" name="notes" rows="3"></textarea>
         </div>
 
-        <div class="field full consent">
-          <button type="submit" class="btn btn-whatsapp">
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.3-.4c.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.6 1 2.8c.1.2 1.8 2.8 4.4 3.9 2.6 1 2.6.7 3 .7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-            Envoyer ma demande sur WhatsApp
+        <div class="field full submit-row">
+          <button type="submit" class="btn btn-gold btn-wa">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.3-.4c.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.6 1 2.8c.1.2 1.8 2.8 4.4 3.9 2.6 1 2.6.7 3 .7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+            <span data-i18n="f_submit"></span>
           </button>
-          <p class="form-note">Votre demande n'est pas définitive : la coach confirme avec vous les jours et horaires par WhatsApp.</p>
+          <p class="fine" data-i18n="f_note"></p>
         </div>
       </form>
     </section>
 
-    <!-- FAQ -->
-    <section class="section section-tint">
-      <div class="section-head">
-        <p class="eyebrow">Questions fréquentes</p>
-        <h2>Avant de réserver</h2>
+    <!-- ========== FAQ ========== -->
+    <section class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="faq_eyebrow"></p>
+        <h2 data-i18n="faq_title"></h2>
       </div>
       <div class="faq">
-        <details>
-          <summary>Mon enfant ne sait pas nager, est-ce possible ?</summary>
-          <p>Oui. Les premiers cours commencent par l'adaptation à l'eau et la confiance, sans pression. Précisez l'âge et le niveau dans le formulaire.</p>
-        </details>
-        <details>
-          <summary>Je n'ai jamais fait de sport, puis-je faire du stretching ?</summary>
-          <p>Oui, le stretching bien-être est fait pour tous les niveaux. Les mouvements sont adaptés à votre souplesse et à votre condition physique.</p>
-        </details>
-        <details>
-          <summary>Il me faut une piscine ?</summary>
-          <p>Pour les cours de natation, oui : la séance se fait dans une piscine accessible (villa ou hôtel). Pour le stretching, un espace calme suffit.</p>
-        </details>
-        <details>
-          <summary>Quels jours et quels horaires ?</summary>
-          <p>La coach intervient tous les jours de la semaine. Vous indiquez vos disponibilités, et les jours et horaires se conviennent ensemble sur WhatsApp.</p>
-        </details>
-        <details>
-          <summary>Comment se passe le paiement ?</summary>
-          <p>Le paiement se fait après confirmation de la séance. Les modalités exactes (espèces, virement ou lien de paiement) vous sont précisées sur WhatsApp.</p>
-        </details>
-        <details>
-          <summary>Puis-je annuler ou déplacer une séance ?</summary>
-          <p>Oui, prévenez au moins 24 heures à l'avance pour déplacer une séance sans frais.</p>
-        </details>
+        <details class="reveal"><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+        <details class="reveal"><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+        <details class="reveal"><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+        <details class="reveal"><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
+        <details class="reveal"><summary data-i18n="q5"></summary><p data-i18n="a5"></p></details>
+        <details class="reveal"><summary data-i18n="q6"></summary><p data-i18n="a6"></p></details>
       </div>
     </section>
 
-    <!-- CTA FINAL -->
-    <section class="final-cta">
-      <h2>Prêt à plonger ?</h2>
-      <p>Envoyez votre demande, la coach vous répond sur WhatsApp.</p>
-      <a class="btn btn-whatsapp" href="https://wa.me/6281234567890" data-message="Bonjour, j'aimerais des informations sur les cours de natation et de stretching à domicile à Bali.">Écrire sur WhatsApp</a>
+    <!-- ========== Final CTA ========== -->
+    <section class="final">
+      <div class="final-inner reveal">
+        <h2 data-i18n="final_title"></h2>
+        <p data-i18n="final_lead"></p>
+        <a class="btn btn-gold" href="https://wa.me/6281234567890" data-msg="msg_general" data-i18n="final_btn"></a>
+      </div>
     </section>
 
   </main>
 
   <footer class="site-footer">
-    <p>© <span id="year"></span> Votre Nom — Natation &amp; stretching à domicile à Bali</p>
-    <p><a href="#top">Retour en haut ↑</a></p>
+    <div>
+      <p class="brand-foot">Votre Nom</p>
+      <p class="muted" data-i18n="footer_tag"></p>
+    </div>
+    <p><a href="#top" data-i18n="footer_top"></a></p>
+    <p class="muted">© <span id="year"></span></p>
   </footer>
 
-  <a class="whatsapp-float" href="https://wa.me/6281234567890" data-message="Bonjour, j'ai une question sur les cours à domicile à Bali." aria-label="Écrire sur WhatsApp">
+  <a class="wa-float" href="https://wa.me/6281234567890" data-msg="msg_float" aria-label="WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.3-.4c.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.6 1 2.8c.1.2 1.8 2.8 4.4 3.9 2.6 1 2.6.7 3 .7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
   </a>
 
